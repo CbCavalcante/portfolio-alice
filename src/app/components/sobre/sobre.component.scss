@@ -1,161 +1,140 @@
+:host {
+  display: block;
+}
+
 section {
   position: relative;
   overflow: hidden;
-  padding-bottom: 120px;
-  background-color: var(--cor-primaria); /* Idealmente um bege bem claro/quente */
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  z-index: 1;
+  background-color: var(--color-cream);
+  color: var(--color-stamen);
+  padding-top: calc(var(--header-h) + clamp(32px, 6vh, 72px));
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-/* Transformando o bloco inferior rígido em uma onda/curva orgânica */
-section::before {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 8%; /* Aumentado um pouco para a curva respirar */
-  background-color: var(--cor-fundo); 
-  /* Cria uma curva suave no topo do bloco */
-  border-top-left-radius: 50% 20%;
-  border-top-right-radius: 50% 20%;
-  z-index: -1; 
-}
-
+/* Foto grande à esquerda, texto compacto à direita */
 .sobre-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-gap);
   align-items: center;
-  gap: 60px;
-  max-width: 1100px; 
-  margin: 0 auto;
-  padding: 0 20px;
 }
 
-/* --- IMAGEM --- */
-img {
-  width: 100%; 
-  max-width: 500px; 
-  height: 550px; 
-  object-fit: cover;
-  margin: 50px auto;
-  
-  /* Borda assimétrica para um look moderno e artístico */
-  border-radius: 20px 80px 20px 20px; 
-  /* Sombra suave para dar profundidade */
-  box-shadow: 0 15px 35px rgba(112, 59, 59, 0.15);
-  /* Linha de contorno sutil */
-  border: 1px solid rgba(159, 82, 85, 0.3);
-  box-shadow: 0 15px 35px #735557; 
-}
-
-/* --- TEXTOS --- */
-.sobre-texto h2 {
-  font-family: var(--fonte-slides); 
-  font-weight: 500;
-  font-size: 3.5rem; 
-  text-align: left;
-  text-transform: none; 
-  letter-spacing: normal;
-  margin-bottom: 15px;
-  color: var(--cor-texto-titulo);
+/* --- Foto em arco, com uma "pétala" de cor atrás --- */
+.foto-wrap {
   position: relative;
-  padding-top: 0;
-}
+  width: 100%;
+  max-width: 480px;
+  justify-self: center;
 
-/* Linha abaixo do título - deixada mais delicada */
-.sobre-texto h2::after {
-  content: '';
-  display: block;
-  width: 60px; /* Levemente menor */
-  height: 2px; /* Mais fina para combinar com a elegância da fonte */
-  background-color: #9F5255; /* Usando o tom de destaque */
-  margin-top: 20px; 
-}
-
-.sobre-texto h2::before {
-  display: none; 
-}
-
-.sobre-texto h3 {
-  font-family: var(--fonte-slides);
-  font-size: 1.4rem;
-  line-height: 1.4;
-  margin-bottom: 15px;
-  font-weight: 700;
-  color: #9F5255;
-  text-align: left;
-}
-
-.sobre-texto p {
-  /* É bom garantir que o corpo do texto seja uma fonte sem-serifa limpa (ex: Roboto, Montserrat) */
-  font-size: 1.1rem;
-  line-height: 1.6;
-  text-align: left; 
-  margin-bottom: 2rem;
-  color: var(--cor-texto-corpo);
-}
-
-/* --- MOBILE --- */
-@media (max-width: 768px) {
-  section::before {
-    height: 5%; 
-    /* Ajusta a curva para telas menores */
-    border-top-left-radius: 50% 15%;
-    border-top-right-radius: 50% 15%;
+  /* arco manteiga deslocado */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(22px, 22px);
+    background-color: var(--color-butter);
+    border-radius: 50% 50% 24px 24px / 38% 38% 24px 24px;
+    z-index: 0;
   }
 
+  /* sol / pólen espiando atrás da foto */
+  &::after {
+    content: '';
+    position: absolute;
+    left: -36px;
+    bottom: 14%;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background-color: var(--color-pollen);
+    z-index: 0;
+  }
+}
+
+.foto-artista {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background-color: var(--color-sage);
+  border-radius: 50% 50% 24px 24px / 38% 38% 24px 24px;
+}
+
+/* --- Texto menor, alinhado à esquerda --- */
+.sobre-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  max-width: 520px;
+
+  h2 {
+    color: var(--color-umber);
+  }
+
+  h3 {
+    font-size: clamp(30px, 3.4vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.47px;
+  }
+
+  p {
+    max-width: 460px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-umber);
+  }
+
+  .btn-reservar {
+    margin-top: 6px;
+  }
+}
+
+/* Wordmark: 374px no desktop, sempre maior que a tela */
+.wordmark {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: var(--space-block);
+  font-family: var(--font-davinci);
+  font-weight: 500;
+  font-size: clamp(96px, 26vw, 374px);
+  line-height: 0.84;
+  letter-spacing: -0.009em;
+  white-space: nowrap;
+  color: var(--color-gold);
+  user-select: none;
+
+  span {
+    flex-shrink: 0;
+    margin-bottom: -0.1em;
+  }
+}
+
+@media (max-width: 900px) {
   .sobre-content {
     grid-template-columns: 1fr;
+    gap: 56px;
+    justify-items: center;
     text-align: center;
-    gap: 40px;
   }
 
-  img {
-    order: 1;
-    width: 80%;
-    height: auto;
-    aspect-ratio: 4 / 5; /* Mantém a proporção de retrato no mobile sem distorcer */
-    max-width: 300px;
-    margin-top: 2rem;
-    margin-bottom: 5px;
-    border-radius: 15px 50px 15px 15px; /* Reduzindo um pouco o efeito no mobile */
-    box-shadow: 0 15px 35px #735557; 
+  .foto-wrap {
+    max-width: 340px;
+    margin-right: 22px; /* espaço para o arco deslocado não estourar a tela */
 
-    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease;
-    &:active, &:hover {
-      transform: scale(1.03) translateY(-5px); 
-      box-shadow: 0 15px 35px #896C6C; 
+    &::after {
+      width: 84px;
+      height: 84px;
+      left: -22px;
     }
   }
 
   .sobre-texto {
-    order: 2;
-    margin-top: 0.8rem;
-    margin-bottom: 0;
-  }
-  
-  .sobre-texto h2 {
-    font-size: 2.8rem;
-    text-align: center;
-  }
-
-  .sobre-texto h2::after {
-    margin: 15px auto 0 auto; 
-  }
-
-  .sobre-texto h3 {
-    text-align: center;
-    text-align: left;
-    font-size: 1.3rem;
-    margin: 20px 0;
-  }
-
-  .sobre-texto p {
-    text-align: center;
-    text-align: justify;
-    margin: 0;
+    align-items: center;
   }
 }

@@ -1,58 +1,38 @@
 <header class="header">
-  <div class="container header-container">
-    
-    <div class="logo">
-      <a href="#" (click)="closeMenu()">
-        <img src="assets/Artjhulie-logo.jpeg" alt="Logo ArtJhulie" class="logo-image">
-        <span>ArtJhulie</span>
-      </a>
-    </div>
+  <div class="header-container">
 
-    <nav class="desktop-nav">
-      <ul>
-        <li><a href="#sobre">Artista</a></li>
-        <li><a href="#namorados">Coleção "Bem"</a></li>
-        <li><a href="#loja">ArtJhulie</a></li>
-        <li><a href="#trabalhos">Trabalhos</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
-    </nav>
+    <a class="logo" href="#" (click)="closeMenu()" aria-label="ArtJhulie — início">
+      <img src="assets/Artjhulie-logo.jpeg" alt="Logo ArtJhulie" class="logo-image">
+      <span>ArtJhulie</span>
+    </a>
 
-    <button class="menu-hamburger" (click)="toggleMenu()" aria-label="Abrir menu">
-      <i [class]="isMenuOpen ? 'fas fa-times' : 'fas fa-bars'"></i>
+    <button class="menu-link" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-label="Abrir menu">
+      Menu
     </button>
 
   </div>
 </header>
 
-<nav class="mobile-nav-overlay" [class.menu-mobile-active]="isMenuOpen">
-  
-  <div class="mobile-menu-header">
-    <div class="logo-menu">
-      <img src="assets/Artjhulie-logo.jpeg" alt="Logo ArtJhulie" class="logo-image-menu">
+<nav class="menu-overlay on-alt" [class.menu-mobile-active]="isMenuOpen" aria-label="Menu principal">
+  <div class="overlay-top">
+    <a class="logo" href="#" (click)="closeMenu()">
+      <img src="assets/Artjhulie-logo.jpeg" alt="Logo ArtJhulie" class="logo-image">
       <span>ArtJhulie</span>
-    </div>
-    <button class="close-button" (click)="closeMenu()" aria-label="Fechar menu">
-      <i class="fas fa-times"></i>
-    </button>
-  </div>
-
-  <ul class="mobile-menu-links">
-    <li><a href="#sobre" (click)="closeMenu()"><i class="fas fa-user-circle"></i> Artista</a></li>
-    <li><a href="#sobre" (click)="closeMenu()"><i class="fas fa-heart"></i> Coleção "Bem"</a></li>
-    <li><a href="#loja" (click)="closeMenu()"><i class="fas fa-store"></i> ArtJhulie</a></li>
-    <li><a href="#trabalhos" (click)="closeMenu()"><i class="fas fa-palette"></i> Trabalhos</a></li>
-  </ul>
-
-  <div class="mobile-menu-footer">
-    <a href="#contato" (click)="closeMenu()" class="cta-button">
-      <i class="fas fa-paper-plane"></i> Faça um Orçamento
     </a>
-    <div class="social-links">
-      <a href="https://www.instagram.com/artjhulie/" target="_blank" (click)="closeMenu()">
-        <i class="fa-brands fa-instagram"></i>
-      </a>
-    </div>
+    <button class="menu-link" (click)="closeMenu()" aria-label="Fechar menu">Fechar</button>
   </div>
-  
+
+  <ol class="overlay-links">
+    <li><a href="#sobre" (click)="closeMenu()"><span class="eyebrow">01</span>Artista</a></li>
+    <li><a href="#namorados" (click)="closeMenu()"><span class="eyebrow">02</span>Coleção "Bem"</a></li>
+    <li><a href="#loja" (click)="closeMenu()"><span class="eyebrow">03</span>ArtJhulie</a></li>
+    <li><a href="#trabalhos" (click)="closeMenu()"><span class="eyebrow">04</span>Trabalhos</a></li>
+  </ol>
+
+  <div class="overlay-footer">
+    <a href="#contato" (click)="closeMenu()" class="cta-button">Faça um Orçamento</a>
+    <a class="insta" href="https://www.instagram.com/artjhulie/" target="_blank" rel="noopener" (click)="closeMenu()">
+      <i class="fa-brands fa-instagram"></i> @artjhulie
+    </a>
+  </div>
 </nav>

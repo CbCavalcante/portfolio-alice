@@ -1,206 +1,89 @@
-#loja {
-  background-color: var(--cor-primaria);
-  padding: 80px 0;
+:host {
+  display: block;
 }
 
-loja-card {
-  background: transparent;
-  padding: 0;
-  border-radius: 0;
-  box-shadow: none;
-  margin-top: 30px;
+#loja {
+  background-color: var(--color-cream);
+  color: var(--color-stamen);
+  padding: var(--space-section) 0;
+}
+
+/* Título de seção monumental */
+h2 {
+  font-size: clamp(52px, 9vw, 94px);
+  line-height: 0.9;
+  letter-spacing: -0.85px;
+  text-align: center;
+  margin-bottom: var(--space-block);
 }
 
 .loja-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  align-items: flex-start;
-  margin: 0;
-}
-
-h2 {
-  font-weight: 500;
-  font-size: 1.5rem;
-  font-family: var(--fonte-slide);
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  margin-bottom: 60px;
-  color: #999;
-  position: relative;
-  padding-top: 20px;
-}
-
-h2::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 50px;
-  height: 2px;
-  background-color: #9F5255; 
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-gap);
+  align-items: start;
 }
 
 .loja-texto {
-  order: 2;
-  
   h3 {
-    font-size: 3.2rem;
-    color: var(--cor-texto-titulo);
-    font-family: var(--fonte-slides);
+    font-size: clamp(34px, 4vw, 43px);
     line-height: 1.1;
-    margin-bottom: 25px;
-    font-weight: 400;
+    letter-spacing: -0.215px;
+    margin-bottom: 28px;
   }
-  
+
   p {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: var(--cor-texto-corpo);
-    text-align: justify;
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-umber);
   }
 }
 
 .servicos {
-  order: 1;
-  
   h4 {
-    font-size: 2.2rem; 
-    color: #A68A7B;
-    font-family: var(--fonte-slides);
-    font-weight: 500;
-    margin-bottom: 30px;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 32px;
   }
 }
 
 .servicos-lista {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   margin-bottom: 40px;
-}
+  border-bottom: 1px solid var(--color-line);
 
-.servicos-lista li {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
-  margin-bottom: 25px;
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px 0;
+    border-top: 1px solid var(--color-line);
 
-  i {
-    font-size: 1.5rem;
-    color: var(--cor-texto-titulo);
-    margin-top: 2px;
-  }
+    i {
+      font-size: 16px;
+      margin-top: 3px;
+      color: var(--color-gold);
+    }
 
-  strong {
-    display: block;
-    color: var(--cor-texto-titulo);
-    margin-bottom: 5px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    font-family: var(--fonte-corpo);
-  }
+    strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: 500;
+    }
 
-  span {
-    font-size: 1rem;
-    line-height: 1.5;
-    color: var(--cor-texto-corpo);
-  }
-}
-
-.cta-button {
-  display: inline-block;
-  background: transparent;
-  color: var(--cor-texto-titulo);
-  padding: 12px 32px;
-  border-radius: 30px;
-  font-family: var(--fonte-corpo);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-decoration: none;
-  border: 1px solid var(--cor-texto-titulo);
-  transition: all 0.3s ease;
-  margin-top: 10px;
-
-  &:hover {
-    background-color: var(--cor-texto-titulo);
-    color: var(--cor-branco);
-    transform: translateY(-2px);
+    span {
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--color-umber);
+    }
   }
 }
 
 @media (max-width: 768px) {
   .loja-content {
     grid-template-columns: 1fr;
-    gap: 60px;
-  }
-  
-  .loja-card {
-    padding: 0 20px;
-  }
-
-  h2 {
-    font-size: 1.5rem;
-  }
-
-  .loja-texto {
-    order: 1; 
-    
-    h3 {
-      font-size: 1.5rem;
-      text-align: left;
-    }
-  }
-
-  .servicos {
-    order: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    
-    h4 {
-      text-align: center;
-    }
-
-    .servicos-lista li {
-      position: relative; /* Necessário para o efeito de fundo */
-      padding: 15px 20px;
-      border-radius: 12px;
-      transition: all 0.4s ease; /* Suaviza a animação */
-      overflow: hidden; /* Garante que o efeito não saia das bordas do card */
-      cursor: pointer;
-      background: transparent; /* Começa transparente */
-      
-      /* Efeito de preenchimento ao passar o mouse */
-      &:hover {
-        background-color: rgba(166, 138, 123, 0.1); /* Cor suave (use a cor do seu destaque) */
-        transform: translateX(10px); /* Move levemente para a direita dando sensação de toque */
-        box-shadow: 0 4px 15px rgba(0,0,0,0.05); /* Sombra suave ao passar o mouse */
-      }
-
-      /* Caso queira uma borda animada no preenchimento */
-      &::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 0;
-        height: 100%;
-        width: 4px;
-        background-color: var(--cor-secundaria); /* A cor de destaque do seu site */
-        transform: scaleY(0); /* Começa invisível */
-        transition: transform 0.3s ease;
-      }
-
-      &:hover::before {
-        transform: scaleY(1); /* Expande de cima para baixo */
-      }
-    }
-
-    .cta-button {
-      align-self: center;
-    }
+    gap: 64px;
   }
 }

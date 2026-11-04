@@ -1,8 +1,7 @@
-<section id="trabalhos">
+<section id="trabalhos" class="on-alt">
   <h2>Trabalhos</h2>
-  
   <div class="container trabalhos-grid">
-    
+
     <div class="info-column">
       <div class="info-slide" *ngFor="let arte of artes; let i = index" [class.active]="i === slideAtual">
         <h4>{{ arte.titulo }}</h4>
@@ -13,25 +12,30 @@
     </div>
 
     <div class="carousel-column" (mouseenter)="pararCarrosselAutomatico()" (mouseleave)="iniciarCarrosselAutomatico()">
-      
-      <div class="carousel-track" [style.transform]="'translateX(-' + slideAtual * 100 + '%)'">
-        <div class="carousel-slide-img" *ngFor="let arte of artes">
-          <img [src]="arte.imagem" [alt]="arte.titulo">
+
+      <div class="carousel-viewport">
+        <div class="carousel-track" [style.transform]="'translateX(-' + slideAtual * 100 + '%)'">
+          <div class="carousel-slide-img" *ngFor="let arte of artes">
+            <img [src]="arte.imagem" [alt]="arte.titulo">
+          </div>
         </div>
       </div>
 
-      <button class="nav-btn prev" (click)="slideAnterior()" aria-label="Anterior">&#10094;</button>
-      <button class="nav-btn next" (click)="proximoSlide()" aria-label="Próximo">&#10095;</button>
+      <div class="carousel-controls">
+        <button class="nav-btn prev" (click)="slideAnterior()" aria-label="Anterior">&#10094;</button>
 
-      <div class="carousel-dots">
-        <span 
-          *ngFor="let dot of artes; let i = index" 
-          class="dot"
-          [class.active]="i === slideAtual" 
-          (click)="irParaSlide(i)">
-        </span>
+        <div class="carousel-dots">
+          <button
+            *ngFor="let dot of artes; let i = index"
+            class="hex-dot"
+            [class.active]="i === slideAtual"
+            (click)="irParaSlide(i)"
+            [attr.aria-label]="'Ir para o trabalho ' + (i + 1)">
+          </button>
+        </div>
+
+        <button class="nav-btn next" (click)="proximoSlide()" aria-label="Próximo">&#10095;</button>
       </div>
-
     </div>
 
   </div>
